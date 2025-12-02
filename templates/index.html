@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dự đoán ngập lụt</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-pen-nib"></i>
+            </div>
+            
+            <ul class="menu">
+                <li class="active">
+                    <a href="#">
+                        <div class="icon-box"><i class="fa-solid fa-star"></i></div>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <div class="icon-box"><i class="fa-regular fa-star"></i></div>
+                        <span>Dataset</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <div class="icon-box"><i class="fa-regular fa-star"></i></div>
+                        <span>Model</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <div class="icon-box"><i class="fa-regular fa-star"></i></div>
+                        <span>About</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div class="header">
+                <span>Section title <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+
+            <div class="content-grid">
+                <div class="input-section">
+                    <h1>Dự đoán mức độ ngập lụt</h1>
+                    <p class="subtitle">Chọn ngày</p>
+
+                    <form action="/" method="POST">
+                        <div class="date-picker-wrapper">
+                            <input type="date" name="date_input" required class="date-input" value="{{ date if date else '' }}">
+                        </div>
+
+                        <button type="submit" class="btn-predict">
+                            <i class="fa-solid fa-check"></i> Dự đoán
+                        </button>
+                    </form>
+                </div>
+
+                <div class="result-section">
+                    <div class="map-container">
+                        {% if image %}
+                            <img src="{{ url_for('static', filename=image) }}" alt="Flood Map Prediction" class="flood-map">
+                        {% else %}
+                            <div class="placeholder-box">
+                                <p>Bản đồ sẽ hiện ở đây</p>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="colorbar">
+                            <img src="https://matplotlib.org/stable/_images/sphx_glr_colorbar_basics_001.png" alt="scale" style="height: 100%; width: 20px; object-fit: cover;">
+                        </div>
+                    </div>
+                    
+                    <p class="map-caption">
+                        Flood Map - Ngày {{ date if date else 'dd/mm/yyyy' }}
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

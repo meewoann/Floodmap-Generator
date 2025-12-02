@@ -1,0 +1,209 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f0f6; /* Màu nền tím nhạt tổng thể */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Khung chính bo tròn */
+.container {
+    width: 95%;
+    height: 95%;
+    background-color: #fff;
+    border-radius: 30px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: 100px;
+    background-color: #fbf8fc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+    border-right: 1px solid #f0f0f0;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    background-color: #eaddff;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #5b4285;
+    font-size: 20px;
+    margin-bottom: 50px;
+}
+
+.menu {
+    list-style: none;
+    width: 100%;
+    text-align: center;
+}
+
+.menu li {
+    margin-bottom: 30px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #eaddff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 5px;
+    color: #4a3b69;
+    transition: 0.3s;
+}
+
+.menu li.active .icon-box {
+    background-color: #4a3b69;
+    color: #fff;
+}
+
+/* --- MAIN CONTENT --- */
+.main-content {
+    flex: 1;
+    padding: 40px 60px;
+    background-color: #fff;
+}
+
+.header {
+    margin-bottom: 60px;
+    font-size: 20px;
+    color: #333;
+    font-weight: 500;
+}
+
+.content-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+/* Cột trái */
+.input-section {
+    flex: 1;
+    padding-right: 50px;
+}
+
+.input-section h1 {
+    font-size: 32px;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.date-picker-wrapper {
+    background-color: #ede8f0;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.date-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 16px;
+    color: #333;
+}
+
+.btn-predict {
+    background-color: #554388; /* Màu tím đậm nút bấm */
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+.btn-predict:hover {
+    background-color: #42326b;
+}
+
+/* Cột phải */
+.result-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.map-container {
+    width: 100%;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #eee;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.flood-map {
+    max-width: 90%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.placeholder-box {
+    width: 80%;
+    height: 300px;
+    background-color: #f9f9f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px dashed #ccc;
+    color: #aaa;
+}
+
+.colorbar {
+    position: absolute;
+    right: 0;
+    height: 80%;
+    top: 10%;
+}
+
+.map-caption {
+    font-size: 18px;
+    color: #333;
+}
