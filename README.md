@@ -1,6 +1,6 @@
 # 🌊 Flood Forecasting System using ConvLSTM & U-Net
 
-![UI Demo](img/ui.jpg)
+![Prediction Result](results/result_20.png)
 
 This project presents a **flood prediction system** based on satellite time-series data, combining **ConvLSTM** and **U-Net** architectures. It provides a complete pipeline from satellite image preprocessing and model training to a web-based interface for visualization.
 
@@ -25,7 +25,7 @@ This project presents a **flood prediction system** based on satellite time-seri
   Interactive UI that allows users to select a date and visualize flood predictions instantly.
 
 ## Project Structure
-
+```
 ├── dataset/ # Raw satellite images (.tif)
 ├── processed_data/ # Preprocessed data (.npy)
 ├── checkpoints/ # Saved models (best_model.pth)
@@ -42,7 +42,7 @@ This project presents a **flood prediction system** based on satellite time-seri
 ├── predictor.py # Inference logic
 ├── app.py # Flask application (entry point)
 └── README.md
-
+```
 Installation
 Clone the repository:
 
